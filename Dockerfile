@@ -20,7 +20,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 #         curl ca-certificates dnsutils iproute2 procps net-tools \
 #     && rm -rf /var/lib/apt/lists/*
 
-COPY web_terminal.py .
+COPY terminal.py .
 
 RUN groupadd -g 10001 appuser \
  && useradd -u 10001 -g appuser -s /bin/bash -m -d /home/appuser appuser \
@@ -43,4 +43,4 @@ CMD ["gunicorn", \
      "--timeout", "60", \
      "--access-logfile", "-", \
      "--error-logfile", "-", \
-     "web_terminal:app"]
+     "terminal:app"]

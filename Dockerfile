@@ -18,4 +18,4 @@ USER 10014
 
 EXPOSE 8080
 
-CMD ["python", "terminal.py"]
+CMD ["python", "terminal.py","test.py"]

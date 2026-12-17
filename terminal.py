@@ -9,7 +9,7 @@ Configuration (environment variables):
                           (visible in `docker logs`).
     WEB_TERMINAL_CWD      Directory commands run in. Default: $HOME.
     WEB_TERMINAL_TIMEOUT  Per-command timeout in seconds. Default: 30.
-    HOST / PORT           Bind address. Default: 127.0.0.1:5000 for a local
+    HOST / PORT           Bind address. Default: 127.0.0.1:8080 for a local
                           run; the Dockerfile's CMD overrides these via
                           gunicorn.
 
@@ -175,6 +175,6 @@ print(f"[terminal] commands run in: {WORK_DIR}", flush=True)
 
 if __name__ == "__main__":
     host = os.environ.get("HOST", "127.0.0.1")
-    port = int(os.environ.get("PORT", "5000"))
+    port = int(os.environ.get("PORT", "8080"))
     print(f"\n  Open: http://{host}:{port}/?token={TOKEN}\n", flush=True)
     app.run(host=host, port=port, debug=False)
